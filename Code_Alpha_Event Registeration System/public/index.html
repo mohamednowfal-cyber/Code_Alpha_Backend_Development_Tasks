@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#181614">
+    <meta name="description" content="Discover upcoming events and manage your registrations with Gather.">
+    <title>Gather — Find your next event</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="Gather home">
+          <span class="brand-mark" aria-hidden="true">✳</span> gather<span class="brand-period">.</span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="nav-link" id="explore-link" href="#events" aria-current="page">Explore</a>
+          <a class="nav-link" id="registrations-link" href="#registrations">My registrations</a>
+        </nav>
+        <div class="header-account">
+          <span class="account-name" id="account-name" hidden></span>
+          <button class="button button-header" type="button" id="account-button">Sign in</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="home-view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="wrap hero-inner">
+            <h1 id="hero-title">Go out.<br><span>Get together.</span></h1>
+            <p>Find live music, workshops, and local meetups.</p>
+            <form class="search-form" id="search-form" role="search">
+              <label class="search-label" for="search-input">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <span class="sr-only">Search events, venues, or cities</span>
+              </label>
+              <input type="search" id="search-input" name="q" maxlength="120"
+                placeholder="Search events, venues, or cities">
+              <button class="button button-primary" type="submit">Search</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="wrap catalog" id="events" aria-labelledby="events-heading">
+          <div class="catalog-title">
+            <h2 id="events-heading" tabindex="-1">Upcoming events</h2>
+            <p>Explore what’s coming up and reserve your spot.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="filters" id="filters" role="group" aria-label="Filter by category">
+              <button type="button" class="filter" aria-pressed="true" data-category="">All events</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Music">Music</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Technology">Technology</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Workshops">Workshops</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Food &amp; Drink">Food &amp; Drink</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Arts &amp; Culture">Arts &amp; Culture</button>
+              <button type="button" class="filter" aria-pressed="false" data-category="Community">Community</button>
+            </div>
+            <label class="sort">
+              <span class="sr-only">Sort events</span>
+              <select id="sort-events">
+                <option value="soonest">Soonest first</option>
+                <option value="latest">Latest first</option>
+              </select>
+            </label>
+          </div>
+          <div class="results-bar">
+            <p id="result-count" role="status"></p>
+            <button type="button" class="text-button" id="clear-search" hidden>Clear search</button>
+          </div>
+          <div class="event-grid" id="event-grid" aria-busy="true"></div>
+          <div class="empty-state" id="catalog-status" hidden></div>
+        </section>
+      </div>
+
+      <section class="wrap page-view" id="event-view" aria-label="Event details" hidden></section>
+      <section class="wrap page-view" id="registrations-view" aria-labelledby="registrations-heading" hidden>
+        <a class="back-link" href="#events"><span aria-hidden="true">←</span> Explore events</a>
+        <h1 id="registrations-heading" class="page-title" tabindex="-1">My registrations</h1>
+        <p class="page-summary">View your spots and cancel when plans change.</p>
+        <div id="registration-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#home" aria-label="Gather home">
+          <span class="brand-mark" aria-hidden="true">✳</span> gather<span class="brand-period">.</span>
+        </a>
+        <nav aria-label="Footer navigation">
+          <a href="#events">Explore events</a>
+          <a href="#registrations">My registrations</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="action-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <form method="dialog" class="dialog-close">
+          <button type="submit" aria-label="Close dialog">×</button>
+        </form>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <noscript><p class="noscript">Enable JavaScript to browse and register for events.</p></noscript>
+  </body>
+</html>
