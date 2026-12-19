@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#203b2e">
+  <title>Saffron House | Restaurant Management</title>
+  <link rel="icon" type="image/png" href="/images/saffron-house-mark.png">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <script src="/dashboard.js?v=2" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#overview">
+        <img class="brand-mark" src="/images/saffron-house-mark.png" width="48" height="48" alt="">
+        <span>Saffron House<small>Restaurant management</small></span>
+      </a>
+      <button id="sign-out" type="button" class="secondary" hidden>Sign out</button>
+    </div>
+    <nav id="dashboard-nav" class="container dashboard-nav" aria-label="Dashboard" hidden>
+      <a href="#overview" aria-current="page">Overview</a>
+      <a href="#orders">Orders</a>
+      <a href="#reservations">Reservations</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#menu">Menu</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section id="sign-in" class="sign-in" aria-labelledby="sign-in-title">
+      <div class="sign-in-content">
+        <h1 id="sign-in-title">Staff sign-in</h1>
+        <p>Use the admin token from your restaurant’s server configuration.</p>
+        <form id="sign-in-form">
+          <label>Admin token<input name="token" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Sign in</button>
+        </form>
+      </div>
+      <div class="sign-in-visual" aria-hidden="true"></div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+    <div id="dashboard" hidden>
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="overview-hero">
+          <div class="hero-content">
+            <h1 id="overview-title">Restaurant<br>overview</h1>
+            <div class="actions">
+              <a class="button hero-primary" href="#orders">Place an order</a>
+              <a class="button hero-secondary" href="#reservations">Reserve a table</a>
+            </div>
+          </div>
+        </div>
+        <div class="section-heading">
+          <h2>Service summary</h2>
+          <form id="sales-form" class="inline-form">
+            <label>Sales date (UTC)<input name="date" type="date" required></label>
+            <button type="submit" class="secondary">View sales</button>
+          </form>
+        </div>
+        <div class="metrics">
+          <div class="card metric">
+            <span class="metric-icon" aria-hidden="true">₹</span>
+            <span>Daily sales</span><strong id="sales">—</strong>
+          </div>
+          <div class="card metric">
+            <span class="metric-icon" aria-hidden="true">✓</span>
+            <span>Completed orders</span><strong id="completed-count">—</strong>
+          </div>
+          <div class="card metric">
+            <span class="metric-icon metric-icon-alert" aria-hidden="true">!</span>
+            <span>Low-stock items</span><strong id="alert-count">—</strong>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-heading"><h2>Stock alerts</h2><a class="text-link" href="#inventory">View inventory →</a></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Ingredient</th><th scope="col">On hand</th><th scope="col">Threshold</th></tr></thead>
+            <tbody id="alerts-list"></tbody>
+          </table></div>
+        </div>
+      </section>
+      <section id="orders" aria-labelledby="orders-title" hidden>
+        <div class="section-heading"><h1 id="orders-title">Orders</h1></div>
+        <div class="card">
+          <h2>Place an order</h2>
+          <form id="order-form">
+            <label>Service<select name="tableId" id="order-table"></select></label>
+            <div id="order-lines"></div>
+            <div class="actions">
+              <button type="button" id="add-line" class="secondary">Add item</button>
+              <button type="submit">Place order</button>
+            </div>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="card-heading"><h2>Recent orders</h2></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Placed</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="order-list"></tbody>
+          </table></div>
+          <button type="button" id="more-orders" class="secondary" hidden>Load older orders</button>
+        </div>
+      </section>
+      <section id="reservations" aria-labelledby="reservations-title" hidden>
+        <div class="section-heading"><h1 id="reservations-title">Reservations</h1></div>
+        <div class="card">
+          <h2>Reserve a table</h2>
+          <form id="reservation-form">
+            <div class="form-grid">
+              <label>Guest name<input name="guestName" maxlength="100" required></label>
+              <label>Party size<input name="partySize" type="number" min="1" max="100" value="2" required></label>
+              <label>Starts (local time)<input name="startsAt" type="datetime-local" required></label>
+              <label>Ends (local time)<input name="endsAt" type="datetime-local" required></label>
+            </div>
+            <label>Table<select name="tableId" id="reservation-table"></select></label>
+            <div class="actions">
+              <button type="button" id="check-tables" class="secondary">Check availability</button>
+              <button type="submit">Book table</button>
+            </div>
+            <p id="reservation-message" class="message" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="card-heading"><h2>Recent reservations</h2></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Guest</th><th scope="col">Table</th><th scope="col">Party</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="reservation-list"></tbody>
+          </table></div>
+          <button type="button" id="more-reservations" class="secondary" hidden>Load older reservations</button>
+        </div>
+      </section>
+      <section id="inventory" aria-labelledby="inventory-title" hidden>
+        <div class="section-heading"><h1 id="inventory-title">Inventory</h1></div>
+        <div class="card">
+          <h2>Adjust stock</h2>
+          <form id="stock-form" class="inline-form">
+            <label>Ingredient<select name="id" id="stock-item" required></select></label>
+            <label>Change in stock<input name="delta" type="number" step="1" placeholder="e.g. 500 or -200" required></label>
+            <button type="submit">Save adjustment</button>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="card-heading"><h2>Stock levels</h2></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Ingredient</th><th scope="col">On hand</th><th scope="col">Threshold</th><th scope="col">Status</th></tr></thead>
+            <tbody id="stock-list"></tbody>
+          </table></div>
+        </div>
+      </section>
+      <section id="menu" aria-labelledby="menu-title" hidden>
+        <div class="section-heading"><h1 id="menu-title">Menu</h1></div>
+        <div id="menu-list" class="menu-grid"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#overview">
+        <img class="brand-mark" src="/images/saffron-house-mark.png" width="38" height="38" alt="">
+        <span>Saffron House</span>
+      </a>
+      <button id="back-to-top" class="footer-link" type="button">Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </footer>
+</body>
+</html>
